@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="data:," />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Katalog — REST API</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 980px; margin: 2rem auto; padding: 0 1rem; }
+    nav { margin-bottom: 1.5rem; display: flex; gap: 1rem; }
+    .controls, .form-grid { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+    input, select, button { padding: 0.55rem 0.8rem; font-size: 0.95rem; }
+    #xabar { min-height: 1.4rem; font-weight: 600; margin-bottom: 1rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+    .card { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; }
+    .actions { display: flex; gap: 0.5rem; margin-top: 0.75rem; }
+    .edit-btn { background: #1565c0; color: #fff; border: none; border-radius: 4px; cursor: pointer; }
+    .danger { background: #c62828; color: #fff; border: none; border-radius: 4px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html">Katalog</a>
+    <a href="api-sahifa.html">Tashqi API</a>
+  </nav>
+
+  <h1>Mahsulotlar katalogi</h1>
+
+  <div class="controls">
+    <input id="qidiruvInput" type="search" placeholder="Qidiruv (?q=)..." />
+    <select id="kategoriyaFilter">
+      <option value="ALL">Barcha kategoriyalar</option>
+    </select>
+    <select id="saralashSelect">
+      <option value="default">Saralash: standart</option>
+      <option value="price-asc">Narx: arzon → qimmat</option>
+      <option value="price-desc">Narx: qimmat → arzon</option>
+    </select>
+  </div>
+
+  <form id="qoshishForm" class="form-grid">
+    <input id="nomiInput" type="text" placeholder="Nomi" required />
+    <input id="kategoriyaInput" type="text" placeholder="Kategoriya" required />
+    <input id="narxInput" type="number" min="1" step="any" placeholder="Narx" required />
+    <button type="submit">Qo'shish</button>
+  </form>
+
+  <form id="tahrirForm" class="form-grid" style="display: none;">
+    <input id="editId" type="hidden" />
+    <input id="editNomi" type="text" placeholder="Yangi nomi" required />
+    <input id="editKategoriya" type="text" placeholder="Yangi kategoriya" required />
+    <input id="editNarx" type="number" min="1" step="any" placeholder="Yangi narx" required />
+    <button type="submit">Saqlash (PUT)</button>
+    <button type="button" id="bekorBtn">Bekor qilish</button>
+  </form>
+
+  <p id="xabar"></p>
+  <div id="katalogGrid" class="grid"></div>
+
+  <script src="js/katalog.js"></script>
+</body>
+</html>
